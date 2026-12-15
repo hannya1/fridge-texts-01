@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const MIN_CHARS = 1;
 const MAX_CHARS = 160;
+const OUTPUT_DIR = "/output";
 
 const entry =
   "3:03am. third visit. you chose nothing, yet the shredded cheese is half gone and the leftovers feel ghosted. i keep my light on for you. is this love?";
@@ -11,6 +12,6 @@ if (entry.length < MIN_CHARS || entry.length > MAX_CHARS) {
     `entry must be ${MIN_CHARS}-${MAX_CHARS} chars, got ${entry.length}`,
   );
 }
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry, "utf8");
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(`${OUTPUT_DIR}/entry.txt`, entry, "utf8");
 console.log(`wrote ${entry.length} chars`);
