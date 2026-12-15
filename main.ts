@@ -5,6 +5,7 @@ const MAX_CHARS = 160;
 const OUTPUT_DIR = "/output";
 const ENTRY_FILE = "entry.txt";
 const ENCODING = "utf8";
+const ENTRY_PATH = `${OUTPUT_DIR}/${ENTRY_FILE}`;
 
 const entry =
   "3:03am. third visit. you chose nothing, yet the shredded cheese is half gone and the leftovers feel ghosted. i keep my light on for you. is this love?";
@@ -15,5 +16,5 @@ if (entry.length < MIN_CHARS || entry.length > MAX_CHARS) {
   );
 }
 mkdirSync(OUTPUT_DIR, { recursive: true });
-writeFileSync(`${OUTPUT_DIR}/${ENTRY_FILE}`, entry, ENCODING);
+writeFileSync(ENTRY_PATH, entry, ENCODING);
 console.log(`wrote ${entry.length} chars`);
